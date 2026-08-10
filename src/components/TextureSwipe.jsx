@@ -21,11 +21,11 @@ export default function TextureSwipe({ className }) {
         fill="var(--color-forest)"
         initial={{ d: PATH_START, opacity: 0 }}
         animate={{
-          d: prefersReducedMotion ? PATH_START : PATH_END,
+          d: prefersReducedMotion ? PATH_START : [PATH_START, PATH_END, PATH_START],
           opacity: 1,
         }}
         transition={{
-          d: { duration: 2.4, ease: [0.22, 1, 0.36, 1], delay: 0.2 },
+          d: { duration: 2, ease: [0.22, 1, 0.36, 1], repeat: Infinity, delay: 0.2 },
           opacity: { duration: 0.8, ease: 'easeOut' },
         }}
       />
